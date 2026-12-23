@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF">
+<title>LIFE OS demo v1</title>
+<script>
+  // /lifeosdemo のように末尾の / なしで開かれても、CSSとJSをこのフォルダから読む。
+  if (!/(\/|\.html)$/.test(location.pathname)) {
+    const base = document.createElement('base');
+    base.href = location.pathname + '/';
+    document.head.append(base);
+  }
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="favicon.svg" width="20" height="20" alt=""><span>LIFE OS</span><span class="sub">demo v1</span></div>
+  <span class="mono" id="clock"></span>
+</header>
+
+<main>
+  <div id="banners"></div>
+
+  <section class="now" id="nowCard" aria-live="polite">
+    <canvas id="sprite" width="24" height="24" role="img"></canvas>
+    <div>
+      <p class="kicker" id="nowKicker"></p>
+      <h1 id="nowTitle"></h1>
+      <ul class="reasons" id="nowReasons"></ul>
+    </div>
+    <div class="acts" id="nowActs"></div>
+  </section>
+
+  <section id="workoutCard">
+    <h2>今日の運動</h2>
+    <p class="slot mono" id="workoutTitle"></p>
+    <ul class="reasons" id="workoutReasons"></ul>
+    <div class="acts" id="workoutActs"></div>
+  </section>
+
+  <section>
+    <h2>このあと</h2>
+    <div id="timeline"></div>
+    <p class="legend"><span class="sw fixed"></span>動かせない予定<span class="sw proposed"></span>LIFE OSの提案</p>
+  </section>
+
+  <section>
+    <h2>読み込んだ記録</h2>
+    <dl id="facts"></dl>
+  </section>
+
+  <section>
+    <h2>買い物</h2>
+    <form id="bringForm" class="inline">
+      <input id="bringItem" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="牛乳" aria-label="買うもの">
+      <button type="submit">Bringに追加</button>
+    </form>
+    <div class="chips" id="bringChips"></div>
+    <p class="hint">ショートカット「LifeOS Bring」が必要です（下の「つなぎ方」の4）。</p>
+  </section>
+
+  <details id="settings">
+    <summary>設定</summary>
+    <form id="settingsForm">
+      <label>運動の長さ
+        <select name="workoutMin"><option value="15">15分</option><option value="30">30分</option><option value="45">45分</option><option value="60">60分</option></select></label>
+      <label>運動したい時間帯
+        <select name="prefer"><option value="morning">朝（6〜10時）</option><option value="noon">昼（11〜16時）</option><option value="evening">夕方〜夜（16〜21時）</option><option value="any">いつでも</option></select></label>
+      <label>予定の前に空けておく時間
+        <select name="buffer"><option value="5">5分</option><option value="15">15分</option><option value="30">30分</option><option value="45">45分</option></select></label>
+      <label>ふだんの起床時刻<input name="wake" type="time" required></label>
+      <label>必要な睡眠時間
+        <select name="sleepNeed"><option value="360">6時間</option><option value="390">6時間30分</option><option value="420">7時間</option><option value="450">7時間30分</option><option value="480">8時間</option><option value="540">9時間</option></select></label>
+      <label>1日の歩数目標<input name="stepGoal" type="number" inputmode="numeric" min="1000" max="50000" step="500" required></label>
+    </form>
+    <p class="row"><span>天気の地点: <b id="placeName"></b></span><button type="button" id="useLocation">現在地を使う</button></p>
+    <p class="hint" id="placeStatus"></p>
+    <button type="button" class="danger" id="clearAll">この端末の記録をすべて消す</button>
+  </details>
+
+  <details id="setup">
+    <summary>つなぎ方（iPhone）</summary>
+    <p>iPhoneの「ショートカット」アプリで1つ作ります。1だけでも動くので、2と3は後から足せます。アクション名はiOSの版や言語で少し違うことがあります。</p>
+
+    <h3>1. カレンダー</h3>
+    <ol>
+      <li>新しいショートカットを作り、名前を「LIFE OS」にする</li>
+      <li><b>カレンダーイベントを検索</b>（Find Calendar Events）を追加し、フィルタを「開始日」「今日」にする</li>
+      <li><b>各項目を繰り返す</b>（Repeat with Each）を追加し、その中に<b>テキスト</b>（Text）を入れて、次の形にする。［ ］は「繰り返し項目」をタップして選ぶ
+        <pre>E|［開始日］|［終了日］|［タイトル］</pre></li>
+      <li>繰り返しの後に<b>テキスト</b>を追加し、「繰り返しの結果」を入れる</li>
+      <li><b>URLエンコード</b>（URL Encode）を追加する</li>
+      <li><b>テキスト</b>を追加し、次のURLのすぐ後ろに「URLエンコードされたテキスト」を入れる
+        <pre id="setupUrl"></pre><button type="button" id="copyUrl">URLをコピー</button></li>
+      <li><b>URLを開く</b>（Open URLs）を追加する</li>
+      <li>共有ボタンから<b>ホーム画面に追加</b>する。以後はこのアイコンを押すだけ</li>
+    </ol>
+    <p class="hint">「開始日」や「終了日」が日付だけになるときは、変数をタップして時刻も表示する設定にしてください。Googleカレンダーの予定は、iPhoneの標準カレンダーに表示されていれば読めます。</p>
+
+    <h3>2. 歩数</h3>
+    <ol>
+      <li>1の繰り返しの後に<b>何もしない</b>（Nothing）を入れる。前の検索結果が次の検索に混ざるのを防ぐため</li>
+      <li><b>ヘルスケアサンプルを検索</b>（Find Health Samples）を追加し、種類を「歩数」、フィルタを「開始日」「今日」、グループ分けを「日」にする</li>
+      <li>1の手順4のテキストの最後に、改行して次の行を足す
+        <pre>S|［ヘルスケアサンプル］</pre></li>
+    </ol>
+    <p class="hint">Apple Watchも使っていると二重に数えられることがあります。最初に「ヘルスケア」アプリの数字と見比べてください。</p>
+
+    <h3>3. 睡眠</h3>
+    <ol>
+      <li><b>何もしない</b>を入れてから、もう1つ<b>ヘルスケアサンプルを検索</b>を追加し、種類を「睡眠」、フィルタを「開始日」「過去1日以内」にする</li>
+      <li><b>各項目を繰り返す</b>の中に<b>テキスト</b>を入れる
+        <pre>Z|［値］|［開始日］|［終了日］</pre></li>
+      <li>1の手順4のテキストの最後に、改行して「繰り返しの結果」を足す</li>
+    </ol>
+
+    <h3>4. Bring</h3>
+    <ol>
+      <li>別のショートカットを作り、名前を「LifeOS Bring」にする（この名前で呼び出します）</li>
+      <li>アクションの検索欄に「Bring」と入れ、品物を追加するアクションを選ぶ</li>
+      <li>品物の欄に<b>ショートカットの入力</b>を入れる</li>
+    </ol>
+    <p class="hint">Bringのリストを読む公式の方法は見つかっていないので、できるのは追加だけです。</p>
+  </details>
+
+  <p class="foot">予定・歩数・睡眠はこの端末のブラウザにだけ保存し、サーバーには送りません。天気を調べるときだけ、おおまかな緯度・経度を Open-Meteo に送ります。提案は一般的な目安で、医療上の助言ではありません。</p>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
