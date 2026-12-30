@@ -60,8 +60,8 @@ const themes = [
         </a>
         <nav id="menu" aria-label="Main">
           <a href="#about">About</a>
-          <a href="#experience">Experience</a>
           <a href="#maker-portfolio">Projects</a>
+          <a href="#experience">Experience</a>
           <a href="/blog">Blog</a>
           <a href="/art">Art Gallery</a>
           <a href="#contact">Contact</a>
@@ -93,54 +93,30 @@ const themes = [
     </header>
     <canvas id="snow" aria-hidden="true"></canvas>
     <main class="wrap">
-      <div class="overview">
-        <section id="about">
-          <img
-            class="portrait"
-            width="106"
-            height="135"
-            src="/rk/portrait.jpg"
-            alt="Ryuma Kojima’s hand-drawn portrait"
-          />
-          <h1>Ryuma Kojima</h1>
-          <div class="status">
-            CS and Finance @ USYD
-            <br />
-            Web3 Engineer @ <a href="https://syrentre.fyi">syrentre.fyi</a>
-          </div>
-          <p class="interests">
-            Linguistics (shout out to Sir William Jones), CS, Robotics, Football
-          </p>
-          <div class="links">
-            <a href="https://github.com/ryumakojima">
-              GitHub{" "}
-              <svg class="out" viewBox="0 0 16 16">
-                <path d="M3 13 13 3 M4 3H13V12" />
-              </svg>
-            </a>
-            <a href="https://www.linkedin.com/in/ryuma-kojima-90250a298/">
-              LinkedIn{" "}
-              <svg class="out" viewBox="0 0 16 16">
-                <path d="M3 13 13 3 M4 3H13V12" />
-              </svg>
-            </a>
-            <a href="https://x.com/yutatff">
-              X{" "}
-              <svg class="out" viewBox="0 0 16 16">
-                <path d="M3 13 13 3 M4 3H13V12" />
-              </svg>
-            </a>
-          </div>
-        </section>
-        <section id="experience">
-          <h2>Experience</h2>
-          <Experience />
-        </section>
-      </div>
+      <section id="about">
+        <img
+          class="portrait"
+          width="106"
+          height="135"
+          src="/rk/portrait.jpg"
+          alt="Ryuma Kojima’s hand-drawn portrait"
+        />
+        <h1>Ryuma Kojima</h1>
+        <div class="status">
+          CS and Finance @ USYD
+          <br />
+          Web3 Engineer @ <a href="https://syrentre.fyi">syrentre.fyi</a>
+        </div>
+      </section>
       <Projects />
-      <div class="extra">
-        <section id="languages">
-          <h2>Languages</h2>
+      <section id="experience">
+        <h2>Experience</h2>
+        <Experience />
+      </section>
+
+      <section id="languages">
+        <h2>Languages</h2>
+        <div class="languages">
           {["Japanese", "English", "German"].map((lang, i) => (
             <div class="item">
               <Icon index={i + 8} />
@@ -148,24 +124,21 @@ const themes = [
               <span>{["Native", "C1", "Learning"][i]}</span>
             </div>
           ))}
-        </section>
-        <section id="skills">
-          <h2>Skills</h2>
-          <div class="skills">
-            {[
-              "C++ Programming",
-              "Linguistic Research",
-              "Arduino",
-              "Python",
-            ].map((skill, i) => (
+        </div>
+      </section>
+      <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills">
+          {["C++ Programming", "Linguistic Research", "Arduino", "Python"].map(
+            (skill, i) => (
               <div class="item">
                 <Icon index={i + 11} />
                 {skill}
               </div>
-            ))}
-          </div>
-        </section>
-      </div>
+            ),
+          )}
+        </div>
+      </section>
     </main>
     <footer id="contact">
       <div class="wrap">
