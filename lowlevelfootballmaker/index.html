@@ -3,300 +3,281 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grassroots FC Builder — Low-Level Football Club Website Generator</title>
+  <title>Grassroots FC Builder — Club Website Generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- =========================================================
-       BUILDER VIEW (WIZARD STUDIO)
+       BUILDER VIEW (EDITORIAL / UTILITARIAN WORKSPACE)
        ========================================================= -->
   <div id="builder-view" class="builder-view">
-    <header class="builder-header">
-      <div class="builder-header-inner">
-        <div class="builder-brand">
-          <span class="builder-brand-badge">⚽</span>
-          <div>
-            <h1>GRASSROOTS FC BUILDER</h1>
-            <p>Low-Level &amp; Non-League Football Club Website Generator</p>
-          </div>
+    <header class="studio-topbar">
+      <div class="studio-topbar-inner">
+        <div class="studio-wordmark">
+          <span class="wordmark-tag">CLUB GENERATOR</span>
+          <h1>LOW-LEVEL FC STUDIO</h1>
         </div>
-        <div class="builder-quick-presets">
-          <span class="quick-label">Quick Fill:</span>
-          <button type="button" class="btn-chip" data-quick="uk">🇬🇧 UK Non-League</button>
-          <button type="button" class="btn-chip" data-quick="us">🇺🇸 US Semi-Pro</button>
-          <button type="button" class="btn-chip" data-quick="indie">🌍 Indie Grassroots</button>
-          <button type="button" class="btn-chip btn-chip-accent" id="btn-randomize">🎲 Randomize All</button>
+        <div class="studio-presets">
+          <span class="mono-label">PRESETS</span>
+          <button type="button" class="tool-btn" data-quick="uk">UK Non-League</button>
+          <button type="button" class="tool-btn" data-quick="us">US Semi-Pro</button>
+          <button type="button" class="tool-btn" data-quick="indie">Indie Grassroots</button>
+          <button type="button" class="tool-btn tool-btn-dark" id="btn-randomize">Shuffle</button>
         </div>
       </div>
     </header>
 
-    <main class="builder-layout">
-      <!-- LEFT: CONFIGURATION STEPS -->
-      <section class="builder-controls">
-        <!-- Step Navigation -->
-        <nav class="step-tabs" aria-label="Generator Steps">
-          <button type="button" class="step-tab active" data-step="1"><span>1</span> Club Info</button>
-          <button type="button" class="step-tab" data-step="2"><span>2</span> Colors</button>
-          <button type="button" class="step-tab" data-step="3"><span>3</span> Style</button>
-          <button type="button" class="step-tab" data-step="4"><span>4</span> Emblem</button>
+    <main class="studio-shell">
+      <!-- LEFT: STEP CONTROLS -->
+      <section class="studio-editor">
+        <nav class="studio-tabs" aria-label="Configuration Steps">
+          <button type="button" class="studio-tab active" data-step="1"><span class="tab-num">01</span> Identity</button>
+          <button type="button" class="studio-tab" data-step="2"><span class="tab-num">02</span> Colors</button>
+          <button type="button" class="studio-tab" data-step="3"><span class="tab-num">03</span> Layout</button>
+          <button type="button" class="studio-tab" data-step="4"><span class="tab-num">04</span> Emblem</button>
         </nav>
 
-        <!-- STEP 1: CLUB IDENTITY -->
+        <!-- STEP 1: IDENTITY -->
         <div class="step-panel active" data-panel="1">
-          <div class="panel-heading">
-            <h2>1. Name Your Club</h2>
-            <p>Give your local side an authentic name, ground, and division.</p>
+          <div class="panel-head">
+            <span class="mono-kicker">STEP 01 / CLUB IDENTITY</span>
+            <h2>Club Details</h2>
           </div>
 
-          <div class="form-grid">
-            <div class="form-group full">
+          <div class="field-grid">
+            <div class="field full">
               <label for="input-club-name">Club Name</label>
-              <div class="input-with-btn">
+              <div class="field-row">
                 <input type="text" id="input-club-name" value="Westbrook Town AFC" placeholder="e.g. Carmarthen Town AFC" maxlength="40" />
-                <button type="button" class="btn-inline" id="btn-random-name" title="Generate random club name">🎲 Random</button>
+                <button type="button" class="tool-btn" id="btn-random-name">Random Name</button>
               </div>
             </div>
 
-            <div class="form-group">
+            <div class="field">
               <label for="input-nickname">Nickname</label>
-              <input type="text" id="input-nickname" value="The Plumbers" placeholder="e.g. The Robins, The Mudlarks" maxlength="28" />
+              <input type="text" id="input-nickname" value="The Robins" placeholder="e.g. The Robins, The Millers" maxlength="28" />
             </div>
 
-            <div class="form-group">
-              <label for="input-founded">Founded Year</label>
-              <input type="text" id="input-founded" value="1974" placeholder="e.g. 1974" maxlength="6" />
+            <div class="field">
+              <label for="input-founded">Founded</label>
+              <input type="text" id="input-founded" value="1974" placeholder="1974" maxlength="6" />
             </div>
 
-            <div class="form-group">
+            <div class="field">
               <label for="input-ground">Home Ground</label>
-              <input type="text" id="input-ground" value="Mill Lane Recreation Ground" placeholder="e.g. Municipal Park Pitch #3" maxlength="45" />
+              <input type="text" id="input-ground" value="Mill Lane Recreation Ground" placeholder="Municipal Park Pitch 2" maxlength="45" />
             </div>
 
-            <div class="form-group">
+            <div class="field">
               <label for="input-league">League / Division</label>
-              <input type="text" id="input-league" value="Mid-County Division Two South" placeholder="e.g. Regional Amateur League" maxlength="45" />
+              <input type="text" id="input-league" value="Mid-County Division Two South" placeholder="Regional Senior League" maxlength="45" />
             </div>
 
-            <div class="form-group full">
-              <label for="input-motto">Club Motto / Tagline</label>
-              <input type="text" id="input-motto" value="Pride of the Parish • Proper Grassroots Football Since 1974" maxlength="75" />
+            <div class="field full">
+              <label for="input-motto">Tagline / Subtitle</label>
+              <input type="text" id="input-motto" value="Official Website of Westbrook Town AFC — Est. 1974" maxlength="75" />
             </div>
           </div>
 
-          <div class="step-footer">
-            <span></span>
-            <button type="button" class="btn-primary next-step" data-next="2">Next: Club Colors →</button>
+          <div class="panel-foot">
+            <span class="mono-hint">Step 1 of 4</span>
+            <button type="button" class="btn-solid next-step" data-next="2">Next: Colors -&gt;</button>
           </div>
         </div>
 
-        <!-- STEP 2: CLUB COLORS -->
+        <!-- STEP 2: COLORS -->
         <div class="step-panel" data-panel="2">
-          <div class="panel-heading">
-            <h2>2. Choose Club Colors</h2>
-            <p>Pick a classic lower-league kit palette or fine-tune below.</p>
+          <div class="panel-head">
+            <span class="mono-kicker">STEP 02 / KIT PALETTE</span>
+            <h2>Club Colors</h2>
           </div>
 
-          <div class="color-preset-grid" id="color-preset-grid">
-            <!-- Populated by app.js -->
-          </div>
+          <div class="palette-grid" id="color-preset-grid"></div>
 
-          <div class="custom-color-bar">
-            <span class="custom-color-label">Fine-tune Colors:</span>
-            <label class="color-picker-chip">
-              <input type="color" id="picker-primary" value="#b91c1c" />
-              <span>Primary</span>
-            </label>
-            <label class="color-picker-chip">
-              <input type="color" id="picker-secondary" value="#111827" />
-              <span>Secondary</span>
-            </label>
-            <label class="color-picker-chip">
-              <input type="color" id="picker-accent" value="#facc15" />
-              <span>Accent</span>
-            </label>
-          </div>
-
-          <div class="step-footer">
-            <button type="button" class="btn-ghost prev-step" data-prev="1">← Back</button>
-            <button type="button" class="btn-primary next-step" data-next="3">Next: Website Style →</button>
-          </div>
-        </div>
-
-        <!-- STEP 3: WEBSITE STYLE -->
-        <div class="step-panel" data-panel="3">
-          <div class="panel-heading">
-            <h2>3. Choose Website Style</h2>
-            <p>Select the vibe of your club website — from classic UK non-league to US academy or modern grassroots.</p>
-          </div>
-
-          <div class="style-card-grid" id="style-card-grid">
-            <button type="button" class="style-card selected" data-style="non-league">
-              <div class="style-thumb style-thumb-uk">
-                <div class="st-bar"></div>
-                <div class="st-cols">
-                  <div class="st-main"></div>
-                  <div class="st-side"></div>
-                </div>
-              </div>
-              <div class="style-card-body">
-                <div class="style-card-tag">Carmarthen Town AFC Vibe</div>
-                <h3>UK Non-League Classic</h3>
-                <p>Dense 2-column layout, pitch inspection ticker, league table sidebar, matchday admission &amp; 100 Club lottery.</p>
-              </div>
-            </button>
-
-            <button type="button" class="style-card" data-style="us-academy">
-              <div class="style-thumb style-thumb-us">
-                <div class="st-hero"></div>
-                <div class="st-cards3">
-                  <span></span><span></span><span></span>
-                </div>
-              </div>
-              <div class="style-card-body">
-                <div class="style-card-tag">Cedar Stars / Eagles / Independence Vibe</div>
-                <h3>US Community &amp; Academy</h3>
-                <p>Bold full-width hero, condensed athletic type, tryout registration CTAs, youth &amp; senior program cards.</p>
-              </div>
-            </button>
-
-            <button type="button" class="style-card" data-style="indie-grassroots">
-              <div class="style-thumb style-thumb-indie">
-                <div class="st-hero-dark"></div>
-                <div class="st-cards2">
-                  <span></span><span></span>
-                </div>
-              </div>
-              <div class="style-card-body">
-                <div class="style-card-tag">Bigfoot FC / FC Nomade Vibe</div>
-                <h3>Indie Grassroots &amp; Semi-Pro</h3>
-                <p>Punchy dark hero, player recruitment banner, open training times, and custom club merch &amp; scarf shop.</p>
-              </div>
-            </button>
-          </div>
-
-          <div class="hero-photo-picker">
-            <label>Hero Banner Photo (Included Free Stock Assets):</label>
-            <div class="photo-thumb-row" id="hero-photo-row">
-              <!-- Populated by app.js -->
-            </div>
-          </div>
-
-          <div class="step-footer">
-            <button type="button" class="btn-ghost prev-step" data-prev="2">← Back</button>
-            <button type="button" class="btn-primary next-step" data-next="4">Next: Club Emblem →</button>
-          </div>
-        </div>
-
-        <!-- STEP 4: EMBLEM / LOGO -->
-        <div class="step-panel" data-panel="4">
-          <div class="panel-heading">
-            <h2>4. Design or Upload Club Crest</h2>
-            <p>Build a custom badge from classic football crest shapes, or upload your own logo image.</p>
-          </div>
-
-          <div class="crest-mode-toggle">
-            <button type="button" class="mode-btn active" data-crest-mode="preset">🛡️ Choose Preset Emblem</button>
-            <button type="button" class="mode-btn" data-crest-mode="upload">📷 Upload Image</button>
-          </div>
-
-          <!-- Option A: Preset Emblem Builder -->
-          <div id="crest-preset-controls" class="crest-controls-box">
-            <div class="crest-sub-section">
-              <label>Crest Shape</label>
-              <div class="pill-grid" id="crest-shape-grid">
-                <!-- Populated by app.js -->
-              </div>
-            </div>
-
-            <div class="crest-sub-section">
-              <label>Background Pattern</label>
-              <div class="pill-grid" id="crest-pattern-grid">
-                <!-- Populated by app.js -->
-              </div>
-            </div>
-
-            <div class="crest-sub-section">
-              <label>Center Icon / Motif</label>
-              <div class="pill-grid" id="crest-icon-grid">
-                <!-- Populated by app.js -->
-              </div>
-            </div>
-          </div>
-
-          <!-- Option B: Upload Image -->
-          <div id="crest-upload-controls" class="crest-controls-box hidden">
-            <div class="upload-dropzone" id="upload-dropzone">
-              <input type="file" id="input-logo-file" accept="image/*" hidden />
-              <div class="upload-icon">📁</div>
-              <p><strong>Click to upload</strong> or drag &amp; drop a PNG / JPG crest</p>
-              <span class="upload-hint">Square images work best. Stored locally in your browser.</span>
-            </div>
-            <div class="upload-options">
-              <label class="checkbox-row">
-                <input type="checkbox" id="check-upload-frame" checked />
-                <span>Add circular club-color border frame around uploaded image</span>
+          <div class="manual-colors">
+            <span class="mono-label">CUSTOM OVERRIDE</span>
+            <div class="manual-pickers">
+              <label class="swatch-input">
+                <input type="color" id="picker-primary" value="#b91c1c" />
+                <span>Primary</span>
               </label>
-              <button type="button" class="btn-ghost btn-sm hidden" id="btn-clear-upload">Remove uploaded image</button>
+              <label class="swatch-input">
+                <input type="color" id="picker-secondary" value="#111827" />
+                <span>Secondary</span>
+              </label>
+              <label class="swatch-input">
+                <input type="color" id="picker-accent" value="#facc15" />
+                <span>Trim</span>
+              </label>
             </div>
           </div>
 
-          <div class="step-footer">
-            <button type="button" class="btn-ghost prev-step" data-prev="3">← Back</button>
-            <button type="button" class="btn-generate-lg" id="btn-generate-bottom">⚽ Generate Club Website</button>
+          <div class="panel-foot">
+            <button type="button" class="tool-btn prev-step" data-prev="1">&lt;- Back</button>
+            <button type="button" class="btn-solid next-step" data-next="3">Next: Layout -&gt;</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: LAYOUT STYLE -->
+        <div class="step-panel" data-panel="3">
+          <div class="panel-head">
+            <span class="mono-kicker">STEP 03 / SITE ARCHITECTURE</span>
+            <h2>Template Style</h2>
+          </div>
+
+          <div class="template-list" id="style-card-grid">
+            <button type="button" class="template-row selected" data-style="non-league">
+              <div class="tpl-wire tpl-wire-uk" aria-hidden="true">
+                <div class="w-top"></div>
+                <div class="w-body"><div class="w-l"></div><div class="w-r"></div></div>
+              </div>
+              <div class="tpl-meta">
+                <span class="mono-tag">REF: CARMARTHEN TOWN AFC</span>
+                <h3>UK Non-League Classic</h3>
+                <p>Dense 2-column CMS layout, pitch inspection notice bar, league table sidebar, gate admission &amp; club lottery.</p>
+              </div>
+            </button>
+
+            <button type="button" class="template-row" data-style="us-academy">
+              <div class="tpl-wire tpl-wire-us" aria-hidden="true">
+                <div class="w-hero"></div>
+                <div class="w-grid3"><span></span><span></span><span></span></div>
+              </div>
+              <div class="tpl-meta">
+                <span class="mono-tag">REF: CEDAR STARS / EAGLES / INDEPENDENCE</span>
+                <h3>US Community &amp; Academy</h3>
+                <p>Full-bleed banner, athletic condensed typography, tryout registration tracks, youth &amp; senior program grid.</p>
+              </div>
+            </button>
+
+            <button type="button" class="template-row" data-style="indie-grassroots">
+              <div class="tpl-wire tpl-wire-indie" aria-hidden="true">
+                <div class="w-hero-d"></div>
+                <div class="w-grid2"><span></span><span></span></div>
+              </div>
+              <div class="tpl-meta">
+                <span class="mono-tag">REF: BIGFOOT FC / FC NOMADE</span>
+                <h3>Indie Grassroots &amp; Semi-Pro</h3>
+                <p>Dark ground-level aesthetic, open training recruitment banner, club shirt/scarf shop, fixtures &amp; dispatches.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="photo-selector">
+            <span class="mono-label">HERO PHOTO (INCLUDED STOCK)</span>
+            <div class="photo-strip" id="hero-photo-row"></div>
+          </div>
+
+          <div class="panel-foot">
+            <button type="button" class="tool-btn prev-step" data-prev="2">&lt;- Back</button>
+            <button type="button" class="btn-solid next-step" data-next="4">Next: Emblem -&gt;</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: EMBLEM -->
+        <div class="step-panel" data-panel="4">
+          <div class="panel-head">
+            <span class="mono-kicker">STEP 04 / CLUB CREST</span>
+            <h2>Emblem &amp; Badge</h2>
+          </div>
+
+          <div class="segmented-bar">
+            <button type="button" class="seg-btn active" data-crest-mode="preset">Build From Preset Shapes</button>
+            <button type="button" class="seg-btn" data-crest-mode="upload">Upload Image File</button>
+          </div>
+
+          <!-- Preset Builder -->
+          <div id="crest-preset-controls" class="crest-box">
+            <div class="crest-group">
+              <span class="mono-label">CREST OUTLINE</span>
+              <div class="option-grid" id="crest-shape-grid"></div>
+            </div>
+
+            <div class="crest-group">
+              <span class="mono-label">FIELD PATTERN</span>
+              <div class="option-grid" id="crest-pattern-grid"></div>
+            </div>
+
+            <div class="crest-group">
+              <span class="mono-label">CENTER MOTIF</span>
+              <div class="option-grid" id="crest-icon-grid"></div>
+            </div>
+          </div>
+
+          <!-- Upload Option -->
+          <div id="crest-upload-controls" class="crest-box hidden">
+            <div class="drop-box" id="upload-dropzone">
+              <input type="file" id="input-logo-file" accept="image/*" hidden />
+              <p class="drop-title">Drop PNG / JPG file here, or click to browse</p>
+              <span class="mono-hint">Processed locally in browser. Square aspect ratio recommended.</span>
+            </div>
+            <div class="upload-bar">
+              <label class="check-line">
+                <input type="checkbox" id="check-upload-frame" checked />
+                <span>Apply circular club-color border ring</span>
+              </label>
+              <button type="button" class="tool-btn hidden" id="btn-clear-upload">Clear Image</button>
+            </div>
+          </div>
+
+          <div class="panel-foot">
+            <button type="button" class="tool-btn prev-step" data-prev="3">&lt;- Back</button>
+            <button type="button" class="btn-launch" id="btn-generate-bottom">BUILD CLUB WEBSITE -&gt;</button>
           </div>
         </div>
       </section>
 
-      <!-- RIGHT: LIVE SUMMARY & PREVIEW CARD -->
-      <aside class="builder-sidebar">
-        <div class="live-card">
-          <div class="live-card-top" id="live-preview-banner">
-            <div class="live-crest-wrap" id="live-crest-preview"></div>
-            <div class="live-club-meta">
-              <span class="live-est" id="live-est">EST. 1974</span>
+      <!-- RIGHT: CLUB SPEC SHEET PREVIEW -->
+      <aside class="studio-preview">
+        <div class="spec-sheet">
+          <div class="spec-sheet-head">
+            <span class="mono-label">LIVE SPEC SHEET</span>
+            <span class="mono-label" id="live-est">EST. 1974</span>
+          </div>
+
+          <div class="spec-crest-stage" id="live-preview-banner">
+            <div class="spec-crest-holder" id="live-crest-preview"></div>
+            <div class="spec-club-title">
               <h3 id="live-name">Westbrook Town AFC</h3>
               <p id="live-league">Mid-County Division Two South</p>
             </div>
           </div>
 
-          <div class="live-card-body">
-            <div class="live-spec-row">
-              <span>Style</span>
-              <strong id="live-style-name">UK Non-League Classic</strong>
-            </div>
-            <div class="live-spec-row">
-              <span>Home Ground</span>
-              <strong id="live-ground">Mill Lane Recreation Ground</strong>
-            </div>
-            <div class="live-spec-row">
-              <span>Palette</span>
-              <div class="live-swatches">
-                <i id="swatch-1"></i>
-                <i id="swatch-2"></i>
-                <i id="swatch-3"></i>
-              </div>
-            </div>
-            <div class="live-spec-row">
-              <span>Main Sponsor</span>
-              <strong id="live-sponsor-preview">Dave's Plumbing &amp; Heating</strong>
-            </div>
+          <div class="spec-kit-bar">
+            <span id="swatch-1"></span>
+            <span id="swatch-2"></span>
+            <span id="swatch-3"></span>
+          </div>
 
-            <div class="live-features-note">
-              <strong>Auto-included in generated site:</strong>
-              <ul>
-                <li>Subscribe / Matchday Alerts Popup</li>
-                <li>9 Hyper-Local Sponsors (Plumbers, Pub, MOT, Kebab...)</li>
-                <li>League Table, Fixtures &amp; Match Reports</li>
-                <li>One-Click Standalone HTML Export</li>
-              </ul>
+          <dl class="spec-table">
+            <div class="spec-row">
+              <dt>TEMPLATE</dt>
+              <dd id="live-style-name">UK Non-League Classic</dd>
             </div>
+            <div class="spec-row">
+              <dt>GROUND</dt>
+              <dd id="live-ground">Mill Lane Recreation Ground</dd>
+            </div>
+            <div class="spec-row">
+              <dt>NICKNAME</dt>
+              <dd id="live-nickname">The Robins</dd>
+            </div>
+          </dl>
 
-            <button type="button" class="btn-generate-lg full-width" id="btn-generate-side">
-              ⚽ Generate Club Website
-            </button>
+          <div class="spec-sponsor-box">
+            <div class="spec-sponsor-head">
+              <span class="mono-label">SHIRT SPONSOR</span>
+              <button type="button" class="link-btn" id="btn-swap-sponsor-builder">Swap</button>
+            </div>
+            <img id="live-sponsor-img" src="assets/sponsors/sponsor-daves-plumbing.jpg" alt="Main Sponsor" class="spec-sponsor-thumb" />
+            <div class="spec-sponsor-name" id="live-sponsor-preview">Dave's Plumbing &amp; Heating</div>
+          </div>
+
+          <div class="spec-actions">
+            <button type="button" class="btn-launch full-width" id="btn-generate-side">BUILD CLUB WEBSITE -&gt;</button>
           </div>
         </div>
       </aside>
@@ -307,33 +288,32 @@
        GENERATED SITE VIEW
        ========================================================= -->
   <div id="site-view" class="site-view hidden">
-    <!-- Floating Studio Toolbar (Excluded from exported HTML) -->
     <div id="preview-toolbar" class="preview-toolbar">
-      <div class="toolbar-left">
-        <button type="button" class="tb-btn tb-btn-back" id="btn-back-editor">← Edit Club</button>
-        <div class="tb-divider"></div>
-        <div class="tb-style-switcher" role="group" aria-label="Switch style">
-          <button type="button" class="tb-pill" data-switch-style="non-league">UK Non-League</button>
-          <button type="button" class="tb-pill" data-switch-style="us-academy">US Academy</button>
-          <button type="button" class="tb-pill" data-switch-style="indie-grassroots">Indie Grassroots</button>
+      <div class="tb-group">
+        <button type="button" class="tb-btn tb-btn-ghost" id="btn-back-editor">&lt;- EDITOR</button>
+        <span class="tb-sep"></span>
+        <div class="tb-seg" role="group" aria-label="Switch template">
+          <button type="button" class="tb-seg-btn" data-switch-style="non-league">UK NON-LEAGUE</button>
+          <button type="button" class="tb-seg-btn" data-switch-style="us-academy">US ACADEMY</button>
+          <button type="button" class="tb-seg-btn" data-switch-style="indie-grassroots">INDIE</button>
         </div>
       </div>
-      <div class="toolbar-right">
-        <select id="tb-color-select" class="tb-select" title="Quick switch colors"></select>
-        <button type="button" class="tb-btn" id="btn-cycle-photo" title="Change Hero Photo">🖼️ Next Photo</button>
-        <button type="button" class="tb-btn" id="btn-trigger-popup" title="Preview Newsletter Popup">🔔 Popup</button>
-        <button type="button" class="tb-btn tb-btn-export" id="btn-export-html">📥 Export HTML</button>
+      <div class="tb-group">
+        <select id="tb-color-select" class="tb-select" aria-label="Switch color preset"></select>
+        <button type="button" class="tb-btn" id="btn-cycle-photo">NEXT PHOTO</button>
+        <button type="button" class="tb-btn" id="btn-cycle-sponsor">SWAP SPONSOR</button>
+        <button type="button" class="tb-btn" id="btn-trigger-popup">TEST POPUP</button>
+        <button type="button" class="tb-btn tb-btn-export" id="btn-export-html">EXPORT HTML</button>
       </div>
     </div>
 
-    <!-- Generated Website Renders Here -->
     <div id="generated-site-root"></div>
   </div>
 
-  <!-- Article Reader Modal (for interactive match reports) -->
+  <!-- Article Reader Modal -->
   <div id="article-modal" class="club-modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="club-modal-card article-modal-card">
-      <button type="button" class="club-modal-close" id="article-modal-close" aria-label="Close">×</button>
+      <button type="button" class="club-modal-close" id="article-modal-close" aria-label="Close">&times;</button>
       <img id="article-modal-img" src="" alt="" class="article-modal-img" />
       <div class="article-modal-body">
         <span id="article-modal-tag" class="article-modal-tag">MATCH REPORT</span>
