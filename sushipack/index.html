@@ -57,6 +57,8 @@
       thead:first-child th { padding-top: 0; }
       td { padding-left: 20px; text-align: right; white-space: nowrap; font: 27px/1 Engraved, monospace; }
       main a:not(.try) { color: var(--blue); text-underline-offset: 4px; }
+      .maker { display: inline-flex; align-items: center; gap: 16px; margin-top: 14px; }
+      .maker img { border-radius: 10px; }
       :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
     </style>
   </head>
@@ -91,16 +93,16 @@
         <thead><tr><th colspan="2">約4,000の定型文から選ぶ場合<span style="white-space: nowrap">（第1候補の正解率）</span></th></tr></thead>
         <tbody><tr><th>一般的な長さの文</th><td>73%</td></tr><tr><th>5〜8文字の短い文</th><td>39%</td></tr></tbody>
         <thead><tr><th colspan="2">自由に入力する場合（文字の正解率）</th></tr></thead>
-        <tbody><tr><th>YouTubeの動画</th><td>44%</td></tr><tr><th>記者会見の動画</th><td>19%</td></tr></tbody>
+        <tbody><tr><th>自分で用意した動画</th><td>32%</td></tr></tbody>
       </table>
       <table class="en">
         <thead><tr><th colspan="2">Picking from about 4,000 set phrases (first guess correct)</th></tr></thead>
         <tbody><tr><th>Normal-length phrases</th><td>73%</td></tr><tr><th>Short phrases (5–8 characters)</th><td>39%</td></tr></tbody>
         <thead><tr><th colspan="2">Typing anything (characters correct)</th></tr></thead>
-        <tbody><tr><th>YouTube videos</th><td>44%</td></tr><tr><th>Press conference videos</th><td>19%</td></tr></tbody>
+        <tbody><tr><th>Videos I put together</th><td>32%</td></tr></tbody>
       </table>
-      <small class="ja">2026年12月時点の値です。実際に声を出して話している動画の映像のみを使って測定しました。声を出さない状態での測定はこれからです。</small>
-      <small class="en">December 2026. Measured on video of people speaking aloud, with the sound removed. Silent mouthing hasn’t been measured yet.</small>
+      <small class="ja">2026年12月時点の値です。</small>
+      <small class="en">As of December 2026.</small>
 
       <h2><span class="ja">仕組み</span><span class="en">How it works</span></h2>
       <p class="ja">カメラに映った口の動きをAIが読み取り、文字に変換します。処理はすべてスマホ内で完結し、映像を外部に送ることはありません。使った文と口の動きを覚えるので、同じ文は次から認識されやすくなります。</p>
@@ -108,6 +110,9 @@
       <p class="en">An AI model turns the mouth movements your camera sees into text. Everything runs on your phone, and the video never leaves it. It remembers phrases you’ve used and how you mouthed them, so it gets better at those.</p>
       <p class="en">The model is Oxford’s MultiVSR, trained further on about 20 hours of Japanese video.</p>
       <p><a href="https://github.com/ryumakojima/kuchipaku"><span class="ja">コード（GitHub）</span><span class="en">Code on GitHub</span></a></p>
+
+      <h2><span class="ja">制作</span><span class="en">Made by</span></h2>
+      <a class="maker" href="https://ryumakojima.com"><img src="/sushipack/ryuma.webp" width="72" height="72" alt="" /><span class="ja">小島竜磨</span><span class="en">Ryuma Kojima</span></a>
     </main>
     <script>
       document.getElementById("lang").onclick = () => {
