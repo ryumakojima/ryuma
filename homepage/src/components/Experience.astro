@@ -33,26 +33,26 @@ import Icon from "./Icon.astro";
   </select>
 </div>
 <div class="experience-timeline" id="jobs">
-  <details class="exp-box" data-category="tech">
+  <details data-snow-ledge="bar" class="exp-box" data-category="tech">
     <summary>
       <Icon index={0} />
       <span class="exp-role">Member @ Sydney UAV Engineering</span>
       <span class="exp-year">2026 – Present</span>
     </summary>
-    <div class="info">
+    <div class="info" data-snow-ledge="card">
       <span class="program-badge">Engineering</span>
 
       <p class="exp-details">Building a small drone using MATLAB.</p>
     </div>
   </details>
 
-  <details class="exp-box" data-category="global">
+  <details data-snow-ledge="bar" class="exp-box" data-category="global">
     <summary>
       <Icon index={1} />
       <span class="exp-role">Founder @ Japan-Africa Young Professionals</span>
       <span class="exp-year">2026 – Present</span>
     </summary>
-    <div class="info">
+    <div class="info" data-snow-ledge="card">
       <span class="program-badge">Founder</span>
       <span class="program-badge">Politics</span>
 
@@ -64,13 +64,13 @@ import Icon from "./Icon.astro";
     </div>
   </details>
 
-  <details class="exp-box" data-category="tech">
+  <details data-snow-ledge="bar" class="exp-box" data-category="tech">
     <summary>
       <Icon index={2} />
       <span class="exp-role">Hardware Engineer @ EcoAI</span>
       <span class="exp-year">2026</span>
     </summary>
-    <div class="info">
+    <div class="info" data-snow-ledge="card">
       <span class="program-badge">Hardware</span>
       <span class="program-badge">IoT</span>
 
@@ -81,13 +81,13 @@ import Icon from "./Icon.astro";
     </div>
   </details>
 
-  <details class="exp-box" data-category="tech">
+  <details data-snow-ledge="bar" class="exp-box" data-category="tech">
     <summary>
       <Icon index={3} />
       <span class="exp-role">Software Contractor</span>
       <span class="exp-year">2026</span>
     </summary>
-    <div class="info">
+    <div class="info" data-snow-ledge="card">
       <span class="program-badge">Software Dev</span>
       <span class="program-badge">Web & SEO</span>
 
@@ -100,13 +100,13 @@ import Icon from "./Icon.astro";
     </div>
   </details>
 
-  <details class="exp-box" data-category="global">
+  <details data-snow-ledge="bar" class="exp-box" data-category="global">
     <summary>
       <Icon index={4} />
       <span class="exp-role">Translator / Sales @ SARDES</span>
       <span class="exp-year">2026</span>
     </summary>
-    <div class="info">
+    <div class="info" data-snow-ledge="card">
       <span class="program-badge">Global Business</span>
       <span class="program-badge">Translation</span>
 
@@ -144,13 +144,13 @@ import Icon from "./Icon.astro";
     </div>
   </details>
 
-  <details class="exp-box" data-category="education">
+  <details data-snow-ledge="bar" class="exp-box" data-category="education">
     <summary>
       <Icon index={5} />
       <span class="exp-role">Tutor (English / Study Abroad) @ Jprep</span>
       <span class="exp-year">2026</span>
     </summary>
-    <div class="info">
+    <div class="info" data-snow-ledge="card">
       <span class="program-badge">Education</span>
       <span class="program-badge">Mentorship</span>
 
@@ -158,13 +158,13 @@ import Icon from "./Icon.astro";
     </div>
   </details>
 
-  <details class="exp-box" data-category="tech education">
+  <details data-snow-ledge="bar" class="exp-box" data-category="tech education">
     <summary>
       <Icon index={15} />
       <span class="exp-role">STEM Outreach Event @ Science Agora</span>
       <span class="exp-year">2025</span>
     </summary>
-    <div class="info">
+    <div class="info" data-snow-ledge="card">
       <span class="program-badge">STEM Education</span>
       <span class="program-badge">Programming</span>
 
@@ -191,13 +191,13 @@ import Icon from "./Icon.astro";
     </div>
   </details>
 
-  <details class="exp-box" data-category="research">
+  <details data-snow-ledge="bar" class="exp-box" data-category="research">
     <summary>
       <Icon index={6} />
       <span class="exp-role">Language Acquisition Research</span>
       <span class="exp-year">2024</span>
     </summary>
-    <div class="info">
+    <div class="info" data-snow-ledge="card">
       <span class="program-badge">Research</span>
       <span class="program-badge">Linguistics</span>
 
@@ -208,13 +208,17 @@ import Icon from "./Icon.astro";
     </div>
   </details>
 
-  <details class="exp-box" data-category="global education">
+  <details
+    data-snow-ledge="bar"
+    class="exp-box"
+    data-category="global education"
+  >
     <summary>
       <Icon index={17} />
       <span class="exp-role">New-Shi TV Program @ NHK</span>
       <span class="exp-year">2023</span>
     </summary>
-    <div class="info">
+    <div class="info" data-snow-ledge="card">
       <span class="program-badge">Media</span>
       <span class="program-badge">Study Abroad</span>
 
@@ -248,13 +252,13 @@ import Icon from "./Icon.astro";
     </div>
   </details>
 
-  <details class="exp-box" data-category="research">
+  <details data-snow-ledge="bar" class="exp-box" data-category="research">
     <summary>
       <Icon index={16} />
       <span class="exp-role">Tobitate! Study Abroad JAPAN to Tanzania</span>
       <span class="exp-year">2023</span>
     </summary>
-    <div class="info">
+    <div class="info" data-snow-ledge="card">
       <span class="program-badge">Research</span>
 
       <p class="exp-details">
@@ -277,13 +281,17 @@ import Icon from "./Icon.astro";
     </div>
   </details>
 
-  <details class="exp-box" data-category="education robotics business">
+  <details
+    data-snow-ledge="bar"
+    class="exp-box"
+    data-category="education robotics business"
+  >
     <summary>
       <Icon index={7} />
       <span class="exp-role">The Knowledge Society (TKS)</span>
       <span class="exp-year">2022</span>
     </summary>
-    <div class="info">
+    <div class="info" data-snow-ledge="card">
       <span class="program-badge">Education</span>
       <span class="program-badge">Robotics & STEM</span>
       <span class="program-badge">Business & Marketing</span>

@@ -1,4 +1,6 @@
 ---
+import BorisVideo from "./BorisVideo.astro";
+const telemaccUrl = "https://ramenismymen.github.io/ryuma/telemacc";
 const projects = [
   {
     title: "Boris",
@@ -60,7 +62,7 @@ const projects = [
   </div>
   <div class="projects">
     {projects.map(({ title, images, names, texts, ongoing }, i) => (
-      <article>
+      <article data-snow-ledge="card">
         <button
           class="project"
           aria-haspopup="dialog"
@@ -78,12 +80,36 @@ const projects = [
             ? "Boris the 1st uses YOLO, an Arduino and a Raspberry Pi 5 to spot and follow people. I built Boris the 2nd with a lighter whiteboard body."
             : texts[0].join(" ")}
         </p>
+        {names && (
+          <>
+            <BorisVideo />
+            <a
+              class="video-fallback action-btn"
+              href="https://www.youtube.com/watch?v=ubqD3Tz85OA"
+              target="_blank"
+              rel="noopener"
+            >
+              Open on YouTube
+            </a>
+          </>
+        )}
+        {i === 1 && (
+          <a
+            class="red-action"
+            href={telemaccUrl}
+            target="_blank"
+            rel="noopener"
+            data-snow-ledge="button"
+          >
+            TeleMacc Project Website
+          </a>
+        )}
         <dialog id={"project-" + i} aria-label={title}>
           <div class="title">
             <h3>{title}</h3>
-            <form method="dialog">
-              <button class="close">Close ×</button>
-            </form>
+            <button type="button" class="close" data-close>
+              Close ×
+            </button>
           </div>
           {names && (
             <div class="tabs">
@@ -103,11 +129,14 @@ const projects = [
               hidden={n !== 0}
               id={names ? "version-" + n : undefined}
             >
-              <img
-                src={"/rk/" + image + ".webp"}
-                alt={names?.[n] || title}
-                loading="lazy"
-              />
+              <div class:list={["media", { "with-demo": names && n === 0 }]}>
+                <img
+                  src={"/rk/" + image + ".webp"}
+                  alt={names?.[n] || title}
+                  loading="lazy"
+                />
+                {names && n === 0 && <BorisVideo />}
+              </div>
               {texts[n].map((text) => (
                 <p>{text}</p>
               ))}
@@ -123,8 +152,8 @@ const projects = [
               )}
               {i === 1 && (
                 <a
-                  class="action-btn"
-                  href="https://ramenismymen.github.io/ryuma/telemacc"
+                  class="red-action"
+                  href={telemaccUrl}
                   target="_blank"
                   rel="noopener"
                 >

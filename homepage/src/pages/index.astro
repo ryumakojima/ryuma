@@ -62,6 +62,8 @@ const themes = [
           <a href="#about">About</a>
           <a href="#maker-portfolio">Projects</a>
           <a href="#experience">Experience</a>
+          <a href="#languages">Languages</a>
+          <a href="#skills">Skills</a>
           <a href="/blog">Blog</a>
           <a href="/art">Art Gallery</a>
           <a href="#contact">Contact</a>
@@ -127,7 +129,7 @@ const themes = [
 
       <section class="listed" id="languages">
         <h2>Languages</h2>
-        <div class="languages">
+        <div class="languages" data-snow-ledge="card">
           {["Japanese", "English", "German"].map((lang, i) => (
             <div class="item">
               <Icon index={i + 8} />
@@ -139,7 +141,7 @@ const themes = [
       </section>
       <section class="listed" id="skills">
         <h2>Skills</h2>
-        <div class="skills">
+        <div class="skills" data-snow-ledge="card">
           {["C++ Programming", "Linguistic Research", "Arduino", "Python"].map(
             (skill, i) => (
               <div class="item">
@@ -151,7 +153,7 @@ const themes = [
         </div>
       </section>
     </main>
-    <footer id="contact">
+    <footer id="contact" data-snow-ledge="footer">
       <div class="wrap">
         <div class="title">
           <h2>Get in touch</h2>
@@ -179,7 +181,9 @@ const themes = [
         </div>
         <div class="credits">
           <span>© {new Date().getFullYear()} Ryuma Kojima</span>
-          <button id="launch">Launch rocket ↑</button>
+          <button id="launch" class="red-action" data-snow-ledge="button">
+            Launch rocket ↑
+          </button>
           <span>Tokyo × Sydney</span>
         </div>
       </div>
@@ -190,7 +194,9 @@ const themes = [
       ></canvas>
     </footer>
     <dialog id="gallery" aria-label="Experience photos">
-      <button id="close">Close ×</button>
+      <button type="button" class="close" data-close id="close">
+        Close ×
+      </button>
       <div id="photos"></div>
     </dialog>
     <script>
