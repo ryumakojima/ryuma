@@ -1,0 +1,15 @@
+---
+interface Props {
+  index: number;
+}
+const { index } = Astro.props;
+---
+
+<span
+  class="icon"
+  aria-hidden="true"
+  style={{
+    backgroundPosition:
+      (index % 6) * 20 + "% " + Math.floor(index / 6) * 50 + "%",
+  }}
+></span>

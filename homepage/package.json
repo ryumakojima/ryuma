@@ -1,0 +1,7 @@
+{
+  "name":"ryuma-homepage",
+  "private":true,
+  "type":"module",
+  "scripts":{"dev":"astro dev","build":"astro build && node publish.mjs"},
+  "dependencies":{"astro":"5.18.2"}
+}

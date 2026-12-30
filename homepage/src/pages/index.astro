@@ -1,0 +1,242 @@
+---
+import Experience from "../components/Experience.astro";
+import "../style.css";
+import Icon from "../components/Icon.astro";
+import Projects from "../components/Projects.astro";
+const themes = [
+  [
+    "light",
+    "M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0",
+  ],
+  ["dark", "M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"],
+  [
+    "snow",
+    "M12 1v22M3 7l18 10M3 17 21 7M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1",
+  ],
+];
+---
+
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ryuma Kojima</title>
+    <meta
+      name="description"
+      content="Ryuma Kojima’s portfolio. Robotics, computer vision and linguistic research from Tokyo and Sydney."
+    />
+    <link rel="icon" href="/rk/portrait.jpg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/otf"
+      crossorigin
+      href="/rk/engraved.otf"
+    />
+    <script is:inline>
+      let initial = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      try {
+        initial = localStorage.getItem("rk:theme") || initial;
+      } catch {}
+      const requested = new URLSearchParams(location.search).get("theme");
+      const choice = requested === "winter" ? "snow" : requested || initial;
+      document.documentElement.dataset.theme = [
+        "light",
+        "dark",
+        "snow",
+      ].includes(choice)
+        ? choice
+        : initial;
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="Ryuma Kojima home">
+          RK
+        </a>
+        <nav id="menu" aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#maker-portfolio">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#languages">Languages</a>
+          <a href="#skills">Skills</a>
+          <a href="/blog">Blog</a>
+          <a href="/art">Art Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="modes" role="group" aria-label="Appearance">
+          {themes.map(([name, path]) => (
+            <button
+              data-mode={name}
+              title={name[0].toUpperCase() + name.slice(1) + " mode"}
+              aria-label={name + " mode"}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={path} />
+              </svg>
+            </button>
+          ))}
+        </div>
+        <button
+          id="toggle"
+          aria-label="Menu"
+          aria-controls="menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M2 8H22M2 16H22" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <!-- Fade the light paper around hand-drawn icons into each theme. -->
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+      <defs>
+        <filter id="paper" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            in="SourceGraphic"
+            type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -6 -6 -6 16 0"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <main class="wrap">
+      <section id="about">
+        <div class="sign" data-snow-ledge="card">
+          <svg
+            class="sign-board"
+            viewBox="0 0 720 240"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              class="sign-edge"
+              d="M8 9 Q116 5 233 8 T483 8 Q578 6 711 9 L716 16 Q713 80 715 147 L715 228 Q710 238 698 236 L507 235 Q359 237 224 234 Q102 237 14 236 L5 229 Z"
+            />
+            <path
+              class="sign-face"
+              d="M11 5 Q117 3 217 5 T450 5 Q568 3 704 5 Q711 5 710 12 C709 84 713 132 710 221 Q710 229 702 229 Q569 227 480 229 T273 228 Q118 230 11 229 Q5 229 5 222 Q7 165 5 102 L6 12 Q5 6 11 5Z"
+            />
+            <path
+              class="hatch"
+              d="M19 9 Q75 7 136 9 M566 225 Q635 223 692 225 M10 149 L9 203 M21 232l3 3m5-4 3 4m5-4 3 3m5-3 3 4M712 177l3 4m-3 5 2 3m-2 4 2 3"
+            />
+          </svg>
+          {["left", "right"].map((side) => (
+            <svg
+              aria-hidden="true"
+              class={"cord " + side}
+              viewBox="0 0 28 88"
+              preserveAspectRatio="none"
+            >
+              <path d="M12 -3 Q12 22 13 41 T13 74 C11 77 16 80 16 73 Q15 28 16 -3" />
+              <path d="M9 62l10-2 M9 65l10-2 M10 68l9-2" />
+              <path d="M10 70 C2 73 5 85 14 84 C25 84 25 72 19 70" />
+            </svg>
+          ))}
+          <div class="identity">
+            <img
+              class="portrait"
+              width="106"
+              height="135"
+              src="/rk/portrait.jpg"
+              alt="Ryuma Kojima’s hand-drawn portrait"
+            />
+            <h1>Ryuma Kojima</h1>
+            <div class="status">
+              CS and Finance @ USYD
+              <br />
+              Web3 Engineer @ <a href="https://syrentre.fyi">syrentre.fyi</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <Projects />
+      <section class="listed" id="experience">
+        <Experience />
+      </section>
+
+      <section class="listed" id="languages">
+        <h2>Languages</h2>
+        <div class="languages" data-snow-ledge="card">
+          {["Japanese", "English", "German"].map((lang, i) => (
+            <div class="item">
+              <Icon index={i + 8} />
+              {lang}
+              <span>{["Native", "C1", "Learning"][i]}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section class="listed" id="skills">
+        <h2>Skills</h2>
+        <div class="skills" data-snow-ledge="card">
+          {["C++ Programming", "Linguistic Research", "Arduino", "Python"].map(
+            (skill, i) => (
+              <div class="item">
+                <Icon index={i + 11} />
+                {skill}
+              </div>
+            ),
+          )}
+        </div>
+      </section>
+    </main>
+    <footer id="contact" data-snow-ledge="footer">
+      <div class="wrap">
+        <div class="title">
+          <h2>Get in touch</h2>
+          <a href="#top">Back to top ↑</a>
+        </div>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/ryuma-kojima-90250a298/">
+            LinkedIn{" "}
+            <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 13 13 3 M4 3H13V12" />
+            </svg>
+          </a>
+          <a href="https://github.com/ryumakojima">
+            GitHub{" "}
+            <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 13 13 3 M4 3H13V12" />
+            </svg>
+          </a>
+          <a href="https://x.com/yutatff">
+            X{" "}
+            <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 13 13 3 M4 3H13V12" />
+            </svg>
+          </a>
+        </div>
+        <div class="credits">
+          <span>© {new Date().getFullYear()} Ryuma Kojima</span>
+          <button id="launch" class="red-action" data-snow-ledge="button">
+            Launch rocket ↑
+          </button>
+          <span>Tokyo × Sydney</span>
+        </div>
+      </div>
+      <canvas
+        id="tokyo-sydney"
+        role="img"
+        aria-label="A rocket on the waterfront between Tokyo and Sydney"
+      ></canvas>
+    </footer>
+    <dialog id="gallery" aria-label="Experience photos">
+      <button type="button" class="close" data-close id="close">
+        Close ×
+      </button>
+      <div id="photos"></div>
+    </dialog>
+    <script>
+      import "../scripts/launch";
+      import "../scripts/home";
+    </script>
+  </body>
+</html>
