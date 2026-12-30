@@ -345,12 +345,15 @@ h3 {
   font-size: 28px;
 }
 .status {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  column-gap: 0.3em;
+  align-items: baseline;
   font-size: clamp(17px, 1.35vw, 22px);
   line-height: 1.5;
 }
-.building {
-  display: flex;
-  gap: 0.28em;
+.status .caps {
+  font-size: 0.93em;
 }
 .status a,
 .info a,
