@@ -92,6 +92,18 @@ const themes = [
       </div>
     </header>
     <canvas id="snow" aria-hidden="true"></canvas>
+    <!-- Fade the light paper around hand-drawn icons into each theme. -->
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+      <defs>
+        <filter id="paper" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            in="SourceGraphic"
+            type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -6 -6 -6 16 0"
+          />
+        </filter>
+      </defs>
+    </svg>
     <main class="wrap">
       <section id="about">
         <img
@@ -109,12 +121,11 @@ const themes = [
         </div>
       </section>
       <Projects />
-      <section id="experience">
-        <h2>Experience</h2>
+      <section class="listed" id="experience">
         <Experience />
       </section>
 
-      <section id="languages">
+      <section class="listed" id="languages">
         <h2>Languages</h2>
         <div class="languages">
           {["Japanese", "English", "German"].map((lang, i) => (
@@ -126,7 +137,7 @@ const themes = [
           ))}
         </div>
       </section>
-      <section id="skills">
+      <section class="listed" id="skills">
         <h2>Skills</h2>
         <div class="skills">
           {["C++ Programming", "Linguistic Research", "Arduino", "Python"].map(

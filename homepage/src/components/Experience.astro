@@ -2,24 +2,36 @@
 import Icon from "./Icon.astro";
 ---
 
-<div class="filter-container" id="filters" hidden>
-  <button class="filter-btn active" data-filter="all">
-    All Experiences
-  </button>
-  <button class="filter-btn" data-filter="tech">
-    Software & IT
-  </button>
-  <button class="filter-btn" data-filter="global">
-    Global & Business
-  </button>
-  <button class="filter-btn" data-filter="education">
-    Education & Outreach
-  </button>
-  <button class="filter-btn" data-filter="research">
-    Research
-  </button>
-</div>
+<div class="experience-controls">
+  <h2>Experience</h2>
+  <div
+    class="filter-container"
+    id="filters"
+    role="group"
+    aria-label="Filter experience by category"
+  >
+    <button class="filter-btn active" data-filter="all">
+      All Experiences
+    </button>
+    <button class="filter-btn" data-filter="tech">
+      Software & IT
+    </button>
+    <button class="filter-btn" data-filter="global">
+      Global & Business
+    </button>
+    <button class="filter-btn" data-filter="education">
+      Education & Outreach
+    </button>
+    <button class="filter-btn" data-filter="research">
+      Research
+    </button>
+  </div>
 
+  <select id="order" aria-label="Sort experience by year">
+    <option value="newest">Newest first</option>
+    <option value="oldest">Oldest first</option>
+  </select>
+</div>
 <div class="experience-timeline" id="jobs">
   <details class="exp-box" data-category="tech">
     <summary>
@@ -280,7 +292,3 @@ import Icon from "./Icon.astro";
     </div>
   </details>
 </div>
-
-<button id="more" aria-expanded="false" aria-controls="jobs filters">
-  Show all 11 experiences
-</button>

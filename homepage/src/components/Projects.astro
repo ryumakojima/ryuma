@@ -73,6 +73,11 @@ const projects = [
             {names ? "View both versions" : "View details"}
           </span>
         </button>
+        <p class="project-description">
+          {names
+            ? "Boris the 1st uses YOLO, an Arduino and a Raspberry Pi 5 to spot and follow people. I built Boris the 2nd with a lighter whiteboard body."
+            : texts[0].join(" ")}
+        </p>
         <dialog id={"project-" + i} aria-label={title}>
           <div class="title">
             <h3>{title}</h3>

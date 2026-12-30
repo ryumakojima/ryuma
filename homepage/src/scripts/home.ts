@@ -102,22 +102,14 @@ filters.forEach((btn) => {
     });
   };
 });
-const more = get("more");
-more.onclick = () => {
-  const expand = more.getAttribute("aria-expanded") !== "true";
-  if (!expand) {
-    filters[0].click();
-    document
-      .querySelectorAll<HTMLDetailsElement>(".exp-box")
-      .forEach((row) => (row.open = false));
-    get("experience").scrollIntoView({ block: "start" });
-  }
-  get("jobs").classList.toggle("expanded", expand);
-  get("filters").hidden = !expand;
-  more.textContent = expand
-    ? "Show fewer experiences"
-    : "Show all 11 experiences";
-  more.setAttribute("aria-expanded", String(expand));
+const jobs = get("jobs");
+const entries = Array.from(
+  jobs.querySelectorAll<HTMLDetailsElement>("details"),
+);
+const order = get("order") as HTMLSelectElement;
+order.onchange = () => {
+  // The source list is newest first. Keep the selected category and any open rows.
+  jobs.append(...(order.value === "oldest" ? [...entries].reverse() : entries));
 };
 const dialog = get("gallery") as HTMLDialogElement;
 document.querySelectorAll<HTMLButtonElement>(".gallery-btn").forEach(
@@ -132,7 +124,9 @@ dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close();
 };
 document.querySelectorAll<HTMLButtonElement>(".project").forEach((button) => {
-  const dialog = button.nextElementSibling as HTMLDialogElement;
+  const dialog = get(
+    button.getAttribute("aria-controls")!,
+  ) as HTMLDialogElement;
   const switches = dialog.querySelectorAll<HTMLButtonElement>(".tabs button");
   const panels = dialog.querySelectorAll<HTMLElement>(".version");
   switches.forEach(
