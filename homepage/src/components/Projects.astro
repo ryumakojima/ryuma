@@ -1,6 +1,5 @@
 ---
 import BorisVideo from "./BorisVideo.astro";
-const telemaccUrl = "https://ramenismymen.github.io/ryuma/telemacc";
 const projects = [
   {
     title: "Boris",
@@ -19,10 +18,28 @@ const projects = [
     title: "TeleMacc (AI Delivery)",
     images: ["IMG_8891"],
     ongoing: true,
+    site: {
+      url: "https://ramenismymen.github.io/ryuma/telemacc",
+      label: "TeleMacc Project Website",
+      note: "(Must Visit)",
+      external: true,
+    },
     texts: [
       [
         'Solving the "last mile" logistics crisis in rural Japan.',
         "I am building an affordable, open-source AI delivery robot kit so that small local carriers can build their own autonomous infrastructure.",
+      ],
+    ],
+  },
+  {
+    title: "Kuchipack",
+    images: ["kuchipack"],
+    ongoing: true,
+    site: { url: "/kuchipack", label: "Kuchipack Project Website" },
+    texts: [
+      [
+        "Mouth the words silently at your phone’s camera and they become Japanese text.",
+        "For people who can’t use their voice, and for anywhere you can’t speak out loud.",
       ],
     ],
   },
@@ -61,7 +78,7 @@ const projects = [
     </a>
   </div>
   <div class="projects">
-    {projects.map(({ title, images, names, texts, ongoing }, i) => (
+    {projects.map(({ title, images, names, texts, ongoing, site }, i) => (
       <article data-snow-ledge="card">
         <button
           class="project"
@@ -93,16 +110,17 @@ const projects = [
             </a>
           </>
         )}
-        {i === 1 && (
+        {site && (
           <a
             class="red-action"
-            href={telemaccUrl}
-            target="_blank"
-            rel="noopener"
+            href={site.url}
+            target={site.external ? "_blank" : undefined}
+            rel={site.external ? "noopener" : undefined}
             data-snow-ledge="button"
           >
             <span>
-              TeleMacc Project Website <span class="visit">(Must Visit)</span>
+              {site.label}
+              {site.note && <span class="visit"> {site.note}</span>}
             </span>
           </a>
         )}
@@ -152,16 +170,16 @@ const projects = [
                   Watch Boris the 1st on YouTube
                 </a>
               )}
-              {i === 1 && (
+              {site && (
                 <a
                   class="red-action"
-                  href={telemaccUrl}
-                  target="_blank"
-                  rel="noopener"
+                  href={site.url}
+                  target={site.external ? "_blank" : undefined}
+                  rel={site.external ? "noopener" : undefined}
                 >
                   <span>
-                    TeleMacc Project Website{" "}
-                    <span class="visit">(Must Visit)</span>
+                    {site.label}
+                    {site.note && <span class="visit"> {site.note}</span>}
                   </span>
                 </a>
               )}
