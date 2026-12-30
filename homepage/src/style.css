@@ -348,6 +348,10 @@ h3 {
   font-size: clamp(17px, 1.35vw, 22px);
   line-height: 1.5;
 }
+.building {
+  display: flex;
+  gap: 0.28em;
+}
 .status a,
 .info a,
 .gallery-btn,
