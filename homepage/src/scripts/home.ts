@@ -1,10 +1,9 @@
-import { flight } from "./flight";
 const root = document.documentElement;
 const get = (id: string) => document.getElementById(id)!;
 const modes = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const snow = get("snow") as HTMLCanvasElement;
-const hero = get("flight") as HTMLCanvasElement;
+
 const ctx = snow.getContext("2d")!;
 const flakes = Array.from({ length: 160 }, () => [
   Math.random(),
@@ -16,14 +15,12 @@ function resize() {
   snow.height = innerHeight;
   update();
 }
-let visible = true,
-  paused = false,
-  frame = 0,
+let frame = 0,
   last = 0,
   t = 0;
 function render() {
   const mode = root.dataset.theme!;
-  if (visible) flight(hero, t, mode);
+
   if (mode === "snow") {
     ctx.clearRect(0, 0, snow.width, snow.height);
     ctx.fillStyle = "#ffffffbb";
@@ -56,13 +53,8 @@ function update() {
     ),
   );
   render();
-  if (!paused && !still.matches && (visible || !snow.hidden))
-    frame = requestAnimationFrame(loop);
+  if (!still.matches && !snow.hidden) frame = requestAnimationFrame(loop);
 }
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  update();
-}).observe(hero);
 still.addEventListener("change", update);
 window.addEventListener("resize", resize);
 resize();
@@ -83,24 +75,6 @@ modes.forEach(
       update();
     }),
 );
-get("pause").onclick = () => {
-  paused = !paused;
-  get("pause").setAttribute("aria-pressed", String(paused));
-  get("pause").ariaLabel = get("pause").title = paused
-    ? "Play animation"
-    : "Pause animation";
-  update();
-};
-const clock = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Australia/Sydney",
-  hour: "2-digit",
-  minute: "2-digit",
-});
-function tick() {
-  document.querySelector("time")!.textContent = clock.format(new Date());
-}
-tick();
-setInterval(tick, 10000);
 const menu = get("menu");
 function toggle(open: boolean) {
   menu.classList.toggle("open", open);
@@ -128,7 +102,24 @@ filters.forEach((btn) => {
     });
   };
 });
-const dialog = document.querySelector("dialog")!;
+const more = get("more");
+more.onclick = () => {
+  const expand = more.getAttribute("aria-expanded") !== "true";
+  if (!expand) {
+    filters[0].click();
+    document
+      .querySelectorAll<HTMLDetailsElement>(".exp-box")
+      .forEach((row) => (row.open = false));
+    get("experience").scrollIntoView({ block: "start" });
+  }
+  get("jobs").classList.toggle("expanded", expand);
+  get("filters").hidden = !expand;
+  more.textContent = expand
+    ? "Show fewer experiences"
+    : "Show all 11 experiences";
+  more.setAttribute("aria-expanded", String(expand));
+};
+const dialog = get("gallery") as HTMLDialogElement;
 document.querySelectorAll<HTMLButtonElement>(".gallery-btn").forEach(
   (btn) =>
     (btn.onclick = () => {
@@ -140,3 +131,25 @@ get("close").onclick = () => dialog.close();
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close();
 };
+document.querySelectorAll<HTMLButtonElement>(".project").forEach((button) => {
+  const dialog = button.nextElementSibling as HTMLDialogElement;
+  const switches = dialog.querySelectorAll<HTMLButtonElement>(".tabs button");
+  const panels = dialog.querySelectorAll<HTMLElement>(".version");
+  switches.forEach(
+    (tab, i) =>
+      (tab.onclick = () => {
+        switches.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === tab)),
+        );
+        panels.forEach((panel, j) => (panel.hidden = i !== j));
+      }),
+  );
+  button.onclick = () => {
+    switches[0]?.click();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  };
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+});

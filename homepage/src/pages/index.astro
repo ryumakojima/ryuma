@@ -1,42 +1,8 @@
 ---
 import Experience from "../components/Experience.astro";
 import "../style.css";
-const projects = [
-  [
-    "Boris the 1st",
-    "/rk/IMG_8868.webp",
-    "Robotics",
-    "My first robot companion uses YOLO, an Arduino and a Raspberry Pi 5 to spot people and chase after them.",
-    "https://www.youtube.com/watch?v=ubqD3Tz85OA",
-    "Watch demo",
-  ],
-  [
-    "TeleMacc",
-    "/rk/IMG_8891.webp",
-    "Autonomous delivery",
-    "I’m building an affordable, open-source delivery robot kit for small carriers in rural Japan.",
-    "https://ramenismymen.github.io/ryuma/telemacc",
-    "Project site",
-  ],
-  [
-    "Soccer Analysis",
-    "/rk/unnamed.webp",
-    "Computer vision",
-    "I used YOLO to measure my knee angle while juggling a football. I’m still looking for a reason to know it that precisely.",
-  ],
-  [
-    "Rongo Programming",
-    "/rk/IMG_8871.webp",
-    "Programming languages",
-    "In Japanese, “logic” is ronri and the Analects are Rongo. If we get logic programming, why shouldn’t Confucius get a language too?",
-  ],
-  [
-    "Boris the 2nd",
-    "/rk/IMG_7109.webp",
-    "Robotics",
-    "For the second Boris, I swapped the original body for a lightweight whiteboard.",
-  ],
-];
+import Icon from "../components/Icon.astro";
+import Projects from "../components/Projects.astro";
 const themes = [
   [
     "light",
@@ -90,13 +56,12 @@ const themes = [
     <header>
       <div class="wrap bar">
         <a class="brand" href="#top" aria-label="Ryuma Kojima home">
-          <img width="38" height="46" src="/rk/portrait.jpg" alt="" />
           RK
         </a>
         <nav id="menu" aria-label="Main">
           <a href="#about">About</a>
-          <a href="#maker-portfolio">Projects</a>
           <a href="#experience">Experience</a>
+          <a href="#maker-portfolio">Projects</a>
           <a href="/blog">Blog</a>
           <a href="/art">Art Gallery</a>
           <a href="#contact">Contact</a>
@@ -128,116 +93,77 @@ const themes = [
     </header>
     <canvas id="snow" aria-hidden="true"></canvas>
     <main class="wrap">
-      <section id="about">
-        <div class="intro">
-          <div class="location">
-            <i></i>Sydney, Australia <time></time>
+      <div class="overview">
+        <section id="about">
+          <img
+            class="portrait"
+            width="106"
+            height="135"
+            src="/rk/portrait.jpg"
+            alt="Ryuma Kojima’s hand-drawn portrait"
+          />
+          <h1>Ryuma Kojima</h1>
+          <div class="status">
+            CS and Finance @ USYD
+            <br />
+            Web3 Engineer @ <a href="https://syrentre.fyi">syrentre.fyi</a>
           </div>
-          <h1>
-            Ryuma <br />
-            Kojima<span>.</span>
-          </h1>
-          <p>
-            I study computer science and finance at the University of Sydney and
-            work as a Web3 engineer at{" "}
-            <a href="https://syrentre.fyi">syrentre.fyi</a>.
+          <p class="interests">
+            Linguistics (shout out to Sir William Jones), CS, Robotics, Football
           </p>
           <div class="links">
-            <a class="primary" href="#maker-portfolio">
-              View projects <span>↓</span>
-            </a>
             <a href="https://github.com/ryumakojima">
               GitHub{" "}
-              <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+              <svg class="out" viewBox="0 0 16 16">
                 <path d="M3 13 13 3 M4 3H13V12" />
               </svg>
             </a>
             <a href="https://www.linkedin.com/in/ryuma-kojima-90250a298/">
               LinkedIn{" "}
-              <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+              <svg class="out" viewBox="0 0 16 16">
+                <path d="M3 13 13 3 M4 3H13V12" />
+              </svg>
+            </a>
+            <a href="https://x.com/yutatff">
+              X{" "}
+              <svg class="out" viewBox="0 0 16 16">
                 <path d="M3 13 13 3 M4 3H13V12" />
               </svg>
             </a>
           </div>
-        </div>
-        <figure>
-          <canvas
-            id="flight"
-            width="256"
-            height="172"
-            role="img"
-            aria-label="A pixel art delivery drone flying above a mountain village in Gifu"
-          ></canvas>
-          <figcaption>
-            <span>Fig. 01 &nbsp; / &nbsp; Gifu, Japan</span>
-            <button
-              id="pause"
-              aria-label="Pause animation"
-              title="Pause animation"
-              aria-pressed="false"
-            >
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M6 4V16M14 4V16" />
-                <path d="M5 3L16 10L5 17Z" />
-              </svg>
-            </button>
-          </figcaption>
-        </figure>
-      </section>
-      <section id="maker-portfolio">
-        <div class="title">
-          <h2>Maker’s Portfolio</h2>
-          <a href="/makerport">
-            All projects{" "}
-            <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3 13 13 3 M4 3H13V12" />
-            </svg>
-          </a>
-        </div>
-        <div class="projects">
-          {projects.map(([name, img, type, info, href, cta], i) => (
-            <article>
-              <img src={img} loading="lazy" alt={name} />
-              <div class="tag">
-                {type} · {i === 1 || i === 3 ? "Ongoing" : "Finished"}
-              </div>
-              <h3>{name}</h3>
-              <p>{info}</p>
-              {href && (
-                <a href={href}>
-                  {cta}{" "}
-                  <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3 13 13 3 M4 3H13V12" />
-                  </svg>
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-      <section id="experience">
-        <h2>Experience</h2>
-        <Experience />
-      </section>
-      <div class="extra">
-        <section id="skills">
-          <h2>Skills</h2>
-          <p>C++ · Arduino · Python · Linguistic research</p>
-          <p>
-            Outside the workshop, I’m into football and linguistics. Shout-out
-            to Sir William Jones.
-          </p>
         </section>
+        <section id="experience">
+          <h2>Experience</h2>
+          <Experience />
+        </section>
+      </div>
+      <Projects />
+      <div class="extra">
         <section id="languages">
           <h2>Languages</h2>
-          <dl>
-            {["Japanese", "English", "German"].map((l, i) => (
-              <div>
-                <dt>{l}</dt>
-                <dd>{["Native", "C1", "Learning"][i]}</dd>
+          {["Japanese", "English", "German"].map((lang, i) => (
+            <div class="item">
+              <Icon index={i + 8} />
+              {lang}
+              <span>{["Native", "C1", "Learning"][i]}</span>
+            </div>
+          ))}
+        </section>
+        <section id="skills">
+          <h2>Skills</h2>
+          <div class="skills">
+            {[
+              "C++ Programming",
+              "Linguistic Research",
+              "Arduino",
+              "Python",
+            ].map((skill, i) => (
+              <div class="item">
+                <Icon index={i + 11} />
+                {skill}
               </div>
             ))}
-          </dl>
+          </div>
         </section>
       </div>
     </main>
@@ -279,7 +205,7 @@ const themes = [
         aria-label="A rocket on the waterfront between Tokyo and Sydney"
       ></canvas>
     </footer>
-    <dialog aria-label="Experience photos">
+    <dialog id="gallery" aria-label="Experience photos">
       <button id="close">Close ×</button>
       <div id="photos"></div>
     </dialog>
