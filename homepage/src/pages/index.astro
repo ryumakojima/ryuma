@@ -1,0 +1,291 @@
+---
+import Experience from "../components/Experience.astro";
+import "../style.css";
+const projects = [
+  [
+    "Boris the 1st",
+    "/rk/IMG_8868.webp",
+    "Robotics",
+    "My first robot companion uses YOLO, an Arduino and a Raspberry Pi 5 to spot people and chase after them.",
+    "https://www.youtube.com/watch?v=ubqD3Tz85OA",
+    "Watch demo",
+  ],
+  [
+    "TeleMacc",
+    "/rk/IMG_8891.webp",
+    "Autonomous delivery",
+    "I’m building an affordable, open-source delivery robot kit for small carriers in rural Japan.",
+    "https://ramenismymen.github.io/ryuma/telemacc",
+    "Project site",
+  ],
+  [
+    "Soccer Analysis",
+    "/rk/unnamed.webp",
+    "Computer vision",
+    "I used YOLO to measure my knee angle while juggling a football. I’m still looking for a reason to know it that precisely.",
+  ],
+  [
+    "Rongo Programming",
+    "/rk/IMG_8871.webp",
+    "Programming languages",
+    "In Japanese, “logic” is ronri and the Analects are Rongo. If we get logic programming, why shouldn’t Confucius get a language too?",
+  ],
+  [
+    "Boris the 2nd",
+    "/rk/IMG_7109.webp",
+    "Robotics",
+    "For the second Boris, I swapped the original body for a lightweight whiteboard.",
+  ],
+];
+const themes = [
+  [
+    "light",
+    "M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0",
+  ],
+  ["dark", "M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"],
+  [
+    "snow",
+    "M12 1v22M3 7l18 10M3 17 21 7M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1",
+  ],
+];
+---
+
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ryuma Kojima</title>
+    <meta
+      name="description"
+      content="Ryuma Kojima’s portfolio. Robotics, computer vision and linguistic research from Tokyo and Sydney."
+    />
+    <link rel="icon" href="/rk/portrait.jpg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/otf"
+      crossorigin
+      href="/rk/engraved.otf"
+    />
+    <script is:inline>
+      let initial = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      try {
+        initial = localStorage.getItem("rk:theme") || initial;
+      } catch {}
+      const requested = new URLSearchParams(location.search).get("theme");
+      const choice = requested === "winter" ? "snow" : requested || initial;
+      document.documentElement.dataset.theme = [
+        "light",
+        "dark",
+        "snow",
+      ].includes(choice)
+        ? choice
+        : initial;
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="Ryuma Kojima home">
+          <img width="38" height="46" src="/rk/portrait.jpg" alt="" />
+          RK
+        </a>
+        <nav id="menu" aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#maker-portfolio">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="/blog">Blog</a>
+          <a href="/art">Art Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="modes" role="group" aria-label="Appearance">
+          {themes.map(([name, path]) => (
+            <button
+              data-mode={name}
+              title={name[0].toUpperCase() + name.slice(1) + " mode"}
+              aria-label={name + " mode"}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={path} />
+              </svg>
+            </button>
+          ))}
+        </div>
+        <button
+          id="toggle"
+          aria-label="Menu"
+          aria-controls="menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M2 8H22M2 16H22" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <main class="wrap">
+      <section id="about">
+        <div class="intro">
+          <div class="location">
+            <i></i>Sydney, Australia <time></time>
+          </div>
+          <h1>
+            Ryuma <br />
+            Kojima<span>.</span>
+          </h1>
+          <p>
+            I study computer science and finance at the University of Sydney and
+            work as a Web3 engineer at{" "}
+            <a href="https://syrentre.fyi">syrentre.fyi</a>.
+          </p>
+          <div class="links">
+            <a class="primary" href="#maker-portfolio">
+              View projects <span>↓</span>
+            </a>
+            <a href="https://github.com/ryumakojima">
+              GitHub{" "}
+              <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 13 13 3 M4 3H13V12" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/ryuma-kojima-90250a298/">
+              LinkedIn{" "}
+              <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 13 13 3 M4 3H13V12" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <figure>
+          <canvas
+            id="flight"
+            width="256"
+            height="172"
+            role="img"
+            aria-label="A pixel art delivery drone flying above a mountain village in Gifu"
+          ></canvas>
+          <figcaption>
+            <span>Fig. 01 &nbsp; / &nbsp; Gifu, Japan</span>
+            <button
+              id="pause"
+              aria-label="Pause animation"
+              title="Pause animation"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M6 4V16M14 4V16" />
+                <path d="M5 3L16 10L5 17Z" />
+              </svg>
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="maker-portfolio">
+        <div class="title">
+          <h2>Maker’s Portfolio</h2>
+          <a href="/makerport">
+            All projects{" "}
+            <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 13 13 3 M4 3H13V12" />
+            </svg>
+          </a>
+        </div>
+        <div class="projects">
+          {projects.map(([name, img, type, info, href, cta], i) => (
+            <article>
+              <img src={img} loading="lazy" alt={name} />
+              <div class="tag">
+                {type} · {i === 1 || i === 3 ? "Ongoing" : "Finished"}
+              </div>
+              <h3>{name}</h3>
+              <p>{info}</p>
+              {href && (
+                <a href={href}>
+                  {cta}{" "}
+                  <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 13 13 3 M4 3H13V12" />
+                  </svg>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="experience">
+        <h2>Experience</h2>
+        <Experience />
+      </section>
+      <div class="extra">
+        <section id="skills">
+          <h2>Skills</h2>
+          <p>C++ · Arduino · Python · Linguistic research</p>
+          <p>
+            Outside the workshop, I’m into football and linguistics. Shout-out
+            to Sir William Jones.
+          </p>
+        </section>
+        <section id="languages">
+          <h2>Languages</h2>
+          <dl>
+            {["Japanese", "English", "German"].map((l, i) => (
+              <div>
+                <dt>{l}</dt>
+                <dd>{["Native", "C1", "Learning"][i]}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="title">
+          <h2>Get in touch</h2>
+          <a href="#top">Back to top ↑</a>
+        </div>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/ryuma-kojima-90250a298/">
+            LinkedIn{" "}
+            <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 13 13 3 M4 3H13V12" />
+            </svg>
+          </a>
+          <a href="https://github.com/ryumakojima">
+            GitHub{" "}
+            <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 13 13 3 M4 3H13V12" />
+            </svg>
+          </a>
+          <a href="https://x.com/yutatff">
+            X{" "}
+            <svg class="out" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 13 13 3 M4 3H13V12" />
+            </svg>
+          </a>
+        </div>
+        <div class="credits">
+          <span>© {new Date().getFullYear()} Ryuma Kojima</span>
+          <button id="launch">Launch rocket ↑</button>
+          <span>Tokyo × Sydney</span>
+        </div>
+      </div>
+      <canvas
+        id="tokyo-sydney"
+        role="img"
+        aria-label="A rocket on the waterfront between Tokyo and Sydney"
+      ></canvas>
+    </footer>
+    <dialog aria-label="Experience photos">
+      <button id="close">Close ×</button>
+      <div id="photos"></div>
+    </dialog>
+    <script>
+      import "../scripts/launch";
+      import "../scripts/home";
+    </script>
+  </body>
+</html>
