@@ -53,7 +53,7 @@
   background: rgb(var(--winter-sky-top) / 92%);
   backdrop-filter: blur(12px);
 }
-[data-theme="snow"] :is(.projects article, .languages, .skills) {
+[data-theme="snow"] :is(.projects article, .languages, .skills, #experience) {
   box-shadow:
     var(--winter-card-shadow),
     inset 0 0 0 1px var(--winter-card-border);
@@ -218,13 +218,106 @@ canvas {
   width: 0.85em;
   vertical-align: baseline;
 }
+
 #about {
+  --drop: clamp(36px, 3.8vw, 62px);
+  padding: var(--drop) 0 clamp(32px, 3vw, 52px);
+}
+.sign {
+  --board: #fff;
+  --rim: #d8e3c9;
+  position: relative;
+
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  transform-origin: 50% calc(-1 * var(--drop));
+}
+[data-theme="dark"] .sign,
+[data-sky="night"] .sign {
+  --board: var(--wash);
+  --rim: #718d55;
+}
+[data-sky="day"] .sign {
+  --board: var(--wash);
+}
+.sign-board,
+.cord {
+  position: absolute;
+  pointer-events: none;
+  stroke: var(--ink);
+  overflow: visible;
+}
+.sign-board {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sign-board path,
+.cord path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2.1px;
+}
+.sign-edge {
+  fill: var(--rim);
+}
+.sign-face {
+  fill: var(--board);
+}
+.sign-board .hatch {
+  stroke-width: 1.2px;
+}
+.cord {
+  width: clamp(17px, 2vw, 27px);
+  height: calc(var(--drop) + clamp(20px, 2vw, 29px));
+  top: calc(-1 * var(--drop));
+}
+.cord path {
+  stroke-width: 1.8px;
+}
+.cord.left {
+  left: 14%;
+}
+.cord.right {
+  right: 14%;
+  transform: scaleX(-1);
+}
+.identity {
+  position: relative;
   display: grid;
-  grid-template-columns: auto auto;
-  justify-content: center;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  padding: clamp(36px, 4vw, 68px) 0;
-  gap: 8px clamp(24px, 2.6vw, 44px);
+  padding: clamp(34px, 3vw, 48px) clamp(42px, 5vw, 90px)
+    clamp(30px, 2.6vw, 42px);
+  gap: 6px clamp(22px, 2.4vw, 40px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sign {
+    animation: hang 1.45s ease-in-out both;
+  }
+  .sign:active:not(:has(a:active)) {
+    rotate: 0.5deg;
+  }
+}
+@keyframes hang {
+  0% {
+    transform: rotate(-1.4deg);
+  }
+  26% {
+    transform: rotate(0.95deg);
+  }
+  51% {
+    transform: rotate(-0.52deg);
+  }
+  73% {
+    transform: rotate(0.22deg);
+  }
+  90% {
+    transform: rotate(-0.06deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
 }
 .portrait {
   grid-row: 1/3;
@@ -302,9 +395,50 @@ p,
   background: white url(/rk/icons.webp) no-repeat;
   background-size: 600% 300%;
 }
-details {
-  border-bottom: 1px solid var(--line);
+#experience {
+  --surface: #eaeaea;
+  margin: 0 auto clamp(28px, 3.5vw, 52px);
+  padding: clamp(22px, 2.7vw, 42px);
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface);
 }
+:is([data-theme="dark"], [data-theme="snow"]) #experience {
+  --surface: var(--wash);
+}
+#experience #jobs {
+  max-width: none;
+}
+#experience .exp-box {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+#experience .exp-box:nth-last-child(1 of :not([hidden])) {
+  border-bottom: 0;
+}
+#experience #order {
+  background: var(--bg);
+}
+#experience .info {
+  overflow-wrap: anywhere;
+}
+[data-theme="snow"] #experience .info {
+  background: var(--bg);
+}
+@media (max-width: 640px) {
+  #experience {
+    padding: 20px 15px 10px;
+  }
+  #experience summary {
+    column-gap: 10px;
+  }
+  #experience #filters {
+    gap: 2px 14px;
+  }
+  #experience #filters button {
+    font-size: 13px;
+  }
+}
+
 summary {
   display: grid;
   grid-template-columns: auto 1fr auto 16px;
@@ -746,8 +880,34 @@ nav a,
 }
 @media (max-width: 640px) {
   #about {
-    padding: 24px 0;
+    --drop: 32px;
+    padding-bottom: 26px;
   }
+  .sign-board path,
+  .cord path {
+    stroke-width: 1.55px;
+  }
+  .identity {
+    padding: 26px 5vw 23px;
+    gap: 4px 3vw;
+  }
+  .sign {
+    width: 100%;
+  }
+  .identity {
+    grid-template-columns: auto auto;
+    justify-content: center;
+  }
+  .sign h1 {
+    font-size: clamp(23px, 7.5vw, 38px);
+  }
+  .sign .status {
+    font-size: clamp(12px, 3.6vw, 17px);
+  }
+  .sign .portrait {
+    width: clamp(46px, 16vw, 86px);
+  }
+
   main > section + section {
     padding: 28px 0;
   }
@@ -763,9 +923,7 @@ nav a,
   .portrait {
     width: clamp(58px, 18vw, 88px);
   }
-  #about {
-    column-gap: 12px;
-  }
+
   .project-description {
     font-size: 14px;
   }
