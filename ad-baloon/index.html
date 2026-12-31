@@ -2,7 +2,19 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>飛行館とアドバルーン | Ryuma Kojima</title>
+<title>二・二六事件のアドバルーンと飛行館｜写真と図面から3D復元</title>
+<meta name="description" content="1936年の二・二六事件で東京・西新橋の飛行館から揚がった「勅命下る軍旗に手向ふな」のアドバルーン。写真と立面図をもとにした3D模型を回転・拡大し、吊り文字や民間広告との違いを観察できます。">
+<link rel="canonical" href="https://ryumakojima.com/ad-baloon/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:title" content="二・二六事件のアドバルーンと飛行館｜写真と図面から3D復元">
+<meta property="og:description" content="1936年の二・二六事件で東京・西新橋の飛行館から揚がった「勅命下る軍旗に手向ふな」のアドバルーン。写真と立面図をもとにした3D模型を回転・拡大し、吊り文字や民間広告との違いを観察できます。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://ryumakojima.com/ad-baloon/">
+<meta property="og:image" content="https://ryumakojima.com/ad-baloon/hikokan.jpg">
+<meta property="og:image:alt" content="飛行館と「勅命下る軍旗に手向ふな」のアドバルーンの3D模型">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "二・二六事件のアドバルーンと飛行館｜写真と図面から3D復元", "description": "1936年の二・二六事件で東京・西新橋の飛行館から揚がった「勅命下る軍旗に手向ふな」のアドバルーン。写真と立面図をもとにした3D模型を回転・拡大し、吊り文字や民間広告との違いを観察できます。", "url": "https://ryumakojima.com/ad-baloon/", "inLanguage": "ja", "image": "https://ryumakojima.com/ad-baloon/hikokan.jpg", "citation": ["https://www.edohakuarchives.jp/detail-15197.html", "https://www.city.chiba.jp/kyodo/about/message_r3.html", "https://www.aero.or.jp/kokukaikan/"], "about": [{"@type": "Thing", "name": "二・二六事件", "alternateName": "226事件"}, {"@type": "LandmarksOrHistoricalBuildings", "name": "飛行館"}]}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#17384e;background:linear-gradient(#72b5e2,#c7e6f4 58%,#fff5df);font:14px "Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;overflow:hidden;height:100dvh;--paper:#fffcf3ed}
 body.dusk{background:linear-gradient(#515681,#dd8b84 52%,#ffda99);color:#fff7e8}
@@ -33,9 +45,30 @@ article{max-height:calc(100dvh - 160px);overflow:auto;z-index:3;gap:11px}
 select{display:block;width:100%;padding:6px;margin-top:4px;font:inherit;color:inherit;border:1px solid #bdc5c8;border-radius:6px;background:white}
 article a{color:inherit}
 @media(max-width:580px){article{top:80px;right:75px;width:min(260px,calc(100vw - 83px))}}
+body{overflow:auto;height:auto;background:#faf7ee}
+#viewer{position:relative;height:100dvh;overflow:hidden;background:linear-gradient(#72b5e2,#c7e6f4 58%,#fff5df)}
+body.dusk{background:#faf7ee}
+.dusk #viewer{background:linear-gradient(#515681,#dd8b84 52%,#ffda99)}
+#types{position:absolute}
+#history{pointer-events:auto;color:inherit;display:inline-block;position:absolute;top:calc(100% + 92px);left:0;font-weight:600;white-space:nowrap;text-underline-offset:5px}
+#story{margin:auto;max-width:740px;padding:70px 24px 100px;color:#17384e}
+#story h2,#story h3{font-family:"Yu Mincho","Noto Serif CJK JP",serif;line-height:1.55;text-wrap:balance}
+#story h2{font-size:clamp(24px,4vw,34px)}
+#story h3{font-size:21px;margin-top:2em}
+#story p,#story li{font-size:16px;line-height:2;margin:1em 0}
+#story a{color:#185678;text-underline-offset:4px}
+#story ul{padding-left:1.2em}
+#story li{font-size:14px;margin:4px 0}
+#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(max-width:580px){header #types{position:absolute;top:calc(100dvh - 126px);bottom:auto;left:calc(50vw - 14px);margin:0}
+#history{top:calc(100% + 8px);font-size:12px}}
+@media(max-height:530px){#history{top:82px}}
+h1 small{display:block;margin-bottom:12px}@media(max-width:580px){h1 small{display:none}}
 </style>
+<main><section id="viewer" aria-label="飛行館とアドバルーンの3D模型">
+<img id="poster" src="hikokan.jpg" alt="二・二六事件の飛行館とアドバルーンの想像復元図" width="1200" height="630">
 <canvas id="sky"></canvas><canvas id="view" aria-label="飛行館とアドバルーンの立体模型"></canvas>
-<header><small><b></b>TOKYO　/　東京</small><h1>飛行館と<br>アドバルーン</h1><small>HIKŌKAN　・　AD BALLOON</small><div id="types" role="group" aria-label="気球の種類"><button id="plain" aria-pressed="true">官公庁</button><button id="striped" aria-pressed="false">民間広告</button></div></header>
+<header><h1><small><b></b>1936　/　二・二六事件</small>飛行館と<br>アドバルーン</h1><small>HIKŌKAN　・　AD BALLOON</small><div id="types" role="group" aria-label="気球の種類"><button id="plain" aria-pressed="true">官公庁</button><button id="striped" aria-pressed="false">民間広告</button></div><a id="history" href="#story">資料と解説 ↓</a></header>
 <aside><button id="day" aria-pressed="true">☀ 昼</button><button id="eve" aria-pressed="false">☾ 夕</button><button id="options" aria-expanded="false">調整</button></aside>
 <article hidden id="panel">
 <label>吊り文字<input type="text" maxlength="16" value="飛行館" id="copy"></label>
@@ -44,11 +77,30 @@ article a{color:inherit}
 <label>手元の書体を追加<input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2"></label><p id="hint"></p><label>風の強さ<input type="range" min="0" max="100" value="40" id="wind"></label>
 <button id="spin" aria-pressed="false">自動回転</button>
 <p>ドラッグで回転、スクロール・ピンチで拡大縮小。右ドラッグ・２本指で移動。</p>
-<p>飛行館の立面図と写真をもとにした想像復元です。古写真の単色気球は色が不明のため深紅とし、寸法・掲揚位置・文言は創作しています。</p>
+<p>飛行館の立面図と写真をもとにした想像復元です。古写真の単色気球は色が不明のため深紅とし、寸法や屋上の固定位置は推定です。</p>
 <p>文言の出典　<a href="https://www.edohakuarchives.jp/detail-15197.html" target="_blank" rel="noopener">二・二六事件写真</a>。民間広告は作例です。書体は現代のものを使用しています。</p>
 <p><a href="https://gebamoji.com/">ゲバ文字</a> ／ <a href="https://font.kim/">f.k 機械彫刻</a></p></article>
 <footer>DRAG TO ROTATE　/　SCROLL TO ZOOM</footer>
-<nav><button aria-pressed="true">全景</button><button>気球</button><button>飛行館</button><i></i><button id="pause">一時停止</button><button aria-label="視点を戻す" title="視点を戻す">↺</button></nav>
+<nav><button aria-pressed="true">全景</button><button>気球</button><button>飛行館</button><i></i><button id="pause">一時停止</button><button aria-label="視点を戻す" title="視点を戻す">↺</button></nav></section>
+<section id="story" aria-labelledby="story-title">
+<small>東京・西新橋　／　昭和11年</small>
+<h2 id="story-title">二・二六事件で飛行館から揚がったアドバルーン</h2>
+<p>「勅命下る軍旗に手向ふな」。1936年（昭和11年）の二・二六事件（226事件）で、東京・西新橋の空にこの十一文字が掲げられました。陸軍が反乱部隊に抵抗をやめるよう呼びかけるため、飛行館の屋上から広告用の気球を揚げたのです。</p>
+<h3>「軍旗に手向ふな」とは？</h3>
+<p>「勅命」は天皇の命令、「手向ふな」は今の表記で「手向かうな」。全体を現代の言葉で読むと、「天皇の命令が下った。軍旗に逆らうな」という呼びかけです。江戸東京博物館に残る同盟通信社の写真には、気球から縦一列に垂れ下がる文字と、その向こうに広がる街並みが写っています。</p>
+<h3>飛行館はどこにあったのか</h3>
+<p>現在の東京都港区新橋一丁目、航空会館の建つ場所です。帝国飛行協会が航空の知識を広めるため、1929年（昭和4年）に地上6階・地下1階の飛行館を建てました。建て替えを経て、1978年（昭和53年）に現在の航空会館が完成しました。</p>
+<h3>写真と図面から再現した部分</h3>
+<p>模型を回すと、建物の角を斜めに切った入口や、正面と側面で異なる窓の並びを見比べられます。外観は立面図と写真を参考にしました。気球の色は白黒写真から判断できないため深紅を選び、掲揚高度や風による揺れは推定で表現しています。</p>
+<p>「気球」で拡大し、「調整」で切り文字と白い布幕を切り替えると、文字の間から空が見える違いが分かります。「民間広告」は比較用に作った架空の掲揚例です。どちらも現代の書体を使っています。</p>
+<h3>写真・参考資料</h3>
+<ul>
+<li><a href="https://www.edohakuarchives.jp/detail-15197.html">江戸東京博物館「二・二六事件写真 アドバルーン」</a>（資料番号 05650954）</li>
+<li><a href="https://www.city.chiba.jp/kyodo/about/message_r3.html">千葉市立郷土博物館「館長メッセージ」</a>（飛行館屋上からの掲揚について）</li>
+<li><a href="https://www.aero.or.jp/kokukaikan/">日本航空協会「航空会館」</a>（旧飛行館の沿革）</li>
+</ul>
+<p><a href="#viewer">↑ 3D模型に戻る</a></p>
+</section></main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),T=window.THREE,V=T.Vector3,pi=Math.PI;
@@ -242,12 +294,12 @@ view.onpointermove=e=>{
  }else{angle-=dx*.008;pitch=clamp(pitch+dy*.006,-1.45,1.49)}
  points.set(e.pointerId,e)
 }
-view.onwheel=e=>{e.preventDefault();target=clamp(target*Math.exp(e.deltaY*.001),11,380)}
+view.onwheel=e=>{if(scrollY>1)return;e.preventDefault();target=clamp(target*Math.exp(e.deltaY*.001),11,380)}
 function tick(now){
  const dt=Math.min(.08,(now-last)/1000);last=now;
  if(!stopped)clock+=dt;if(rotate)angle+=dt*.18;
  wave(clock);let k=1-Math.exp(-dt*16);center.lerp(goal,k);dist+=(target-dist)*k;
- cam.position.setFromSphericalCoords(dist,pi/2-pitch,angle).add(center);cam.lookAt(center);renderer.render(scene,cam);requestAnimationFrame(tick)
+ cam.position.setFromSphericalCoords(dist,pi/2-pitch,angle).add(center);cam.lookAt(center);renderer.render(scene,cam);if(!$("poster").hidden)$("poster").hidden=true;requestAnimationFrame(tick)
 }
 requestAnimationFrame(tick)
 </script>
